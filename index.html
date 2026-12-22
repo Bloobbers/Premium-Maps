@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Premium Maps</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> Premium Maps</a>
+    <div class="top-actions">
+      <button id="themeToggle" class="ghost" type="button" aria-label="Toggle theme">☼ Theme</button>
+      <span id="userLabel" class="muted">Not signed in</span>
+      <button id="signInBtn" class="primary" type="button">Sign in</button>
+      <button id="signOutBtn" class="ghost hidden" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="welcome">
+        <p class="eyebrow">YOUR WORLD, YOUR WAY</p>
+        <h1>Explore your map.</h1>
+        <p class="muted">Keep track of places you've been and places you dream of visiting.</p>
+      </section>
+
+      <section class="stats">
+        <div class="stat"><strong id="visitedCount">0</strong><span>Visited</span></div>
+        <div class="stat"><strong id="bucketCount">0</strong><span>Bucket list</span></div>
+        <div class="stat"><strong id="parkCount">0</strong><span>Map places</span></div>
+      </section>
+
+      <section class="panel">
+        <h2>Map layers</h2>
+        <label class="check"><input type="checkbox" id="showVisited" checked> <span class="dot visited"></span> Where I've been</label>
+        <label class="check"><input type="checkbox" id="showBucket" checked> <span class="dot bucket"></span> Bucket list</label>
+        <label class="check"><input type="checkbox" id="showParks" checked> <span class="dot park"></span> National parks & places</label>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><h2>Find a place</h2></div>
+        <input id="searchInput" class="field" placeholder="Search map places..." autocomplete="off">
+        <div id="placeResults" class="results"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><h2>My places</h2><button id="addPlaceBtn" class="small primary" type="button">+ Add</button></div>
+        <p class="muted small-text">Add a visited location or a destination to your personal bucket list.</p>
+        <div id="myPlaces" class="results"></div>
+      </section>
+
+      <section id="adminPanel" class="panel hidden">
+        <div class="panel-heading"><h2>Admin tools</h2><span class="admin-tag">ADMIN</span></div>
+        <p class="muted small-text">Add shared map locations for everyone.</p>
+        <button id="addGlobalBtn" class="primary full" type="button">+ Add map location</button>
+      </section>
+      <p class="attribution">Map data © OpenStreetMap contributors · Map tiles by OpenStreetMap</p>
+    </aside>
+
+    <section class="map-wrap">
+      <div class="map-toolbar"><span id="mapStatus">World map</span><span class="muted">Hover anywhere for coordinates</span></div>
+      <div id="map" aria-label="Interactive world map"></div>
+      <div id="coordinateReadout" class="coordinate-readout">Coordinates: move your pointer over the map</div>
+    </section>
+  </main>
+
+  <dialog id="authDialog" class="modal">
+    <form method="dialog" class="modal-close"><button class="ghost" aria-label="Close">✕</button></form>
+    <p class="eyebrow">WELCOME TO PREMIUM MAPS</p><h2 id="authTitle">Sign in</h2>
+    <form id="authForm">
+      <label>Email<input id="authEmail" class="field" type="email" required autocomplete="email"></label>
+      <label>Password<input id="authPassword" class="field" type="password" minlength="8" required autocomplete="current-password"></label>
+      <button id="authSubmit" class="primary full" type="submit">Sign in</button>
+    </form>
+    <p class="muted small-text" id="authSwitch">New here? <button id="switchAuth" class="link" type="button">Create an account</button></p>
+    <p id="authMessage" class="message"></p>
+  </dialog>
+
+  <dialog id="placeDialog" class="modal">
+    <form method="dialog" class="modal-close"><button class="ghost" aria-label="Close">✕</button></form>
+    <p class="eyebrow" id="placeEyebrow">PERSONAL PLACE</p><h2 id="placeDialogTitle">Add a place</h2>
+    <form id="placeForm">
+      <label>Place name<input id="placeName" class="field" required maxlength="100" placeholder="e.g. Banff National Park"></label>
+      <label>Category<select id="placeCategory" class="field"><option value="visited">I've been</option><option value="bucket">Bucket list</option><option value="park">National park</option><option value="landmark">Landmark</option><option value="city">City</option><option value="nature">Natural wonder</option><option value="other">Other</option></select></label>
+      <div class="two"><label>Latitude<input id="placeLat" class="field" type="number" step="any" min="-90" max="90" required></label><label>Longitude<input id="placeLng" class="field" type="number" step="any" min="-180" max="180" required></label></div>
+      <label>Description<textarea id="placeDescription" class="field" rows="3" maxlength="1000" placeholder="Add a note (optional)"></textarea></label>
+      <button class="primary full" type="submit">Save place</button>
+    </form>
+    <p class="muted small-text">Tip: click the map to fill in coordinates.</p><p id="placeMessage" class="message"></p>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

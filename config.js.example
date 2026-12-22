@@ -1,0 +1,6 @@
+// Copy this file to config.js and paste your Supabase project URL and anon/publishable key.
+// These browser values are public. NEVER put a service_role or secret key in this file.
+window.PREMIUM_MAPS_CONFIG = {
+  supabaseUrl: "https://YOUR-PROJECT-REF.supabase.co",
+  supabaseAnonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"
+};
